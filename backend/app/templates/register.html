@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="center">Create account</h2>
+<form method="post">
+  <input name="username" placeholder="Username" required />
+  <input type="email" name="email" placeholder="Email" required />
+  <input type="password" name="password" placeholder="Password" required />
+  <button class="primary" type="submit">Register</button>
+</form>
+<p class="center">Already have an account? <a href="{{ url_for('core.login') }}">Sign in</a></p>
+{% endblock %}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Zero Trust Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; background:#0b0f14; color:#eef2f6; }
+    .card { max-width: 420px; margin: 4rem auto; background:#101620; padding: 1.5rem 1.75rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.3);}
+    input { width: 100%; padding: .8rem 1rem; margin:.5rem 0 1rem; border-radius: 10px; border:1px solid #2b3440; background:#0b0f14; color:#eef2f6;}
+    button { width: 100%; padding: .9rem 1rem; border:0; border-radius: 12px; cursor:pointer; }
+    .primary { background:#3b82f6; color:white; }
+    a { color:#93c5fd; text-decoration: none; }
+    .center { text-align:center; }
+    .badge { display:inline-block; padding:.35rem .6rem; border-radius:999px; background:#1f2937; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div>
+          {% for m in messages %}
+            <div class="badge">{{ m }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

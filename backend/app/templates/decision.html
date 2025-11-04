@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="center">Risk decision</h2>
+<p class="center">Score: <strong>{{ score }}</strong></p>
+<h3 class="center">
+  {% if decision == "ALLOW" %}✅ Access Granted
+  {% elif decision == "MFA" %}🟡 Step-up auth (MFA)
+  {% else %}⛔ Blocked
+  {% endif %}
+</h3>
+<p class="center"><a href="{{ url_for('core.login') }}">Back to login</a></p>
+{% endblock %}
